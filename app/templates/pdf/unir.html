@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Unir archivos PDF{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+    <div class="space-y-2">
+        <h1 class="text-2xl font-semibold tracking-tight">Unir archivos PDF</h1>
+        <p class="text-sm text-texto-suave">
+            Combina múltiples archivos PDF en uno solo.
+        </p>
+    </div>
+
+    <!-- Área principal de selección -->
+    <div class="rounded-xl border border-borde/60 bg-fondo-superficie p-8 shadow-sm">
+        <div id="upload-area" class="space-y-6">
+            <input id="pdf_files" type="file" name="pdf_files" multiple accept=".pdf" class="hidden">
+            
+            <div id="drop-zone" 
+                 class="border-2 border-dashed border-borde/40 rounded-lg p-12 text-center cursor-pointer hover:border-primario/60 transition-colors">
+                <svg class="w-16 h-16 mx-auto mb-4 text-texto-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+                <h3 class="text-lg font-medium text-texto mb-2">Seleccionar archivos PDF</h3>
+                <p class="text-sm text-texto-suave">o arrastra los archivos aquí</p>
+            </div>
+
+            <!-- Lista de archivos seleccionados -->
+            <div id="files-list" class="hidden space-y-2">
+                <h4 class="text-sm font-medium text-texto">Archivos seleccionados:</h4>
+                <div id="files-container" data-merge-url="{{ url_for('pdf.unir') }}" class="grid grid-cols-4 sm:grid-cols-3 lg:grid-cols-4 gap-2 max-h-[450px] overflow-y-auto pr-1">
+                    <!-- Archivos se agregarán aquí -->
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div id="action-buttons" class="flex gap-4 justify-center">
+                <button id="select-btn" type="button"
+                        class="px-6 py-3 bg-primario text-white rounded-lg hover:bg-primario-suave transition-colors">
+                    Seleccionar archivos PDF
+                </button>
+                <button id="merge-btn" type="button" disabled
+                        class="px-6 py-3 bg-borde/20 text-texto-suave rounded-lg cursor-not-allowed transition-colors disabled:opacity-50">
+                    Unir PDFs
+                </button>
+            </div>
+
+            <div id="result-buttons" class="gap-4 justify-center hidden">
+                <a id="download-btn" href="#" download="pdf_unido.pdf"
+                   class="px-6 py-3 bg-primario text-white rounded-lg hover:bg-primario-suave transition-colors">
+                    Descargar
+                </a>
+                <button id="cancel-btn" type="button"
+                        class="px-6 py-3 bg-borde/20 text-texto rounded-lg hover:bg-borde/30 transition-colors">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% if error %}
+    <div class="rounded-xl border border-rojo/60 bg-rojo/10 p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-semibold text-rojo">Error</h2>
+        <p class="text-sm text-rojo">{{ error }}</p>
+    </div>
+    {% endif %}
+</section>
+
+<script src="{{ url_for('static', filename='js/pdf.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/unir.js') }}"></script>
+{% endblock %}

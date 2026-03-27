@@ -1,0 +1,71 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3216 >>
+stream
+BT /F2 16.00 Tf 1 0 0 1 42.00 795.89 Tm (Resumen de la aplicacion) Tj ET
+BT /F2 11.30 Tf 1 0 0 1 42.00 771.89 Tm (Que es) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 758.59 Tm (Aplicacion web asincrona construida con Quart que agrupa herramientas utiles en una sola interfaz. Actualmente) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 746.89 Tm (expone un generador de codigos QR y una utilidad para unir archivos PDF desde el navegador.) Tj ET
+BT /F2 11.30 Tf 1 0 0 1 42.00 728.19 Tm (A quien va dirigido) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 714.89 Tm (Usuarios que necesitan herramientas web sencillas para generar QR y combinar PDFs sin salir del navegador.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 703.19 Tm (Perfil formal o segmentacion detallada: No encontrado en el repositorio.) Tj ET
+BT /F2 11.30 Tf 1 0 0 1 42.00 684.49 Tm (Que hace) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 671.19 Tm (- Muestra una pagina principal con un catalogo de utilidades.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 659.49 Tm (- Genera un codigo QR a partir de un enlace enviado en formulario.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 647.79 Tm (- Devuelve el QR en la vista y permite descargarlo como PNG.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 636.09 Tm (- Permite seleccionar o arrastrar multiples archivos PDF.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 624.39 Tm (- Genera vistas previas del primer folio en el navegador con pdf.js.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 612.69 Tm (- Permite reordenar y eliminar archivos antes de unirlos.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 600.99 Tm (- Une los PDFs en servidor con validaciones y descarga el resultado.) Tj ET
+BT /F2 11.30 Tf 1 0 0 1 42.00 582.29 Tm (Como funciona) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 568.99 Tm (- Una app factory de Quart crea la aplicacion, fija un limite de carga de 300 MB y registra tres blueprints: main,) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 54.00 557.29 Tm (qr y pdf.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 545.59 Tm (- La interfaz usa plantillas Jinja, estilos Tailwind ya compilados y un script cliente para seleccion, vista previa) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 54.00 533.89 Tm (y ordenamiento de PDFs.) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 522.19 Tm (- Flujo QR: POST a /qr/, generacion con qrcode y respuesta como PNG embebido en Base64. Flujo PDF: el) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 54.00 510.49 Tm (navegador envia FormData a /pdf/unir, el backend valida extension y firma %PDF, fusiona con pypdf en un hilo) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 54.00 498.79 Tm (aparte y devuelve un adjunto.) Tj ET
+BT /F2 11.30 Tf 1 0 0 1 42.00 480.09 Tm (Como se ejecuta) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 466.79 Tm (- Instalar dependencias Python: pip install -r requirements.txt) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 455.09 Tm (- Opcional para estilos: npm install y npm run dev:css) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 443.39 Tm (- Iniciar la app con python main.py) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 431.69 Tm (- Abrir la ruta principal / en el navegador.) Tj ET
+BT /F2 11.30 Tf 1 0 0 1 42.00 412.99 Tm (No encontrado) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 399.69 Tm (README, pruebas automatizadas, configuracion de despliegue y persistencia de datos no aparecen en el) Tj ET
+BT /F1 9.70 Tf 1 0 0 1 42.00 387.99 Tm (repositorio.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Resumen de la aplicacion) /Producer (Codex minimal PDF writer) /Creator (Codex) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000263 00000 n 
+0000000360 00000 n 
+0000000462 00000 n 
+0000003729 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3838
+%%EOF

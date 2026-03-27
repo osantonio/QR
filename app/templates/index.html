@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Aplicaciones{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+    <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Mis Aplicaciones</h1>
+        <p class="text-lg text-texto-suave">
+            Herramientas útiles para tu día a día.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Widget QR -->
+        <div class="rounded-xl border border-borde/60 bg-fondo-superficie p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-lg bg-primario/10 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-primario" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold">Generador QR</h3>
+                    <p class="text-sm text-texto-suave mt-1">
+                        Crea códigos QR a partir de enlaces de forma rápida y sencilla.
+                    </p>
+                </div>
+                <a href="{{ url_for('qr.crear') }}"
+                   class="inline-flex items-center justify-center rounded-lg bg-primario px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primario-suave">
+                    Abrir
+                </a>
+            </div>
+        </div>
+
+        <!-- Widget PDF -->
+        <div class="rounded-xl border border-borde/60 bg-fondo-superficie p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-lg bg-primario/10 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-primario" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold">Unir PDFs</h3>
+                    <p class="text-sm text-texto-suave mt-1">
+                        Combina múltiples archivos PDF en uno solo de manera eficiente.
+                    </p>
+                </div>
+                <a href="{{ url_for('pdf.unir') }}" 
+                   class="inline-flex items-center justify-center rounded-lg bg-primario px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primario-suave">
+                    Abrir
+                </a>
+            </div>
+        </div>
+
+        <!-- Widget futuro -->
+        <div class="rounded-xl border border-dashed border-borde/40 bg-fondo-superficie/50 p-6">
+            <div class="space-y-4">
+                <div class="w-12 h-12 rounded-lg bg-borde/20 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-texto-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-texto-suave">Próximamente</h3>
+                    <p class="text-sm text-texto-suave mt-1">
+                        Más herramientas coming soon...
+                    </p>
+                </div>
+                <button disabled 
+                   class="inline-flex items-center justify-center rounded-lg bg-borde/20 px-4 py-2 text-sm font-medium text-texto-suave cursor-not-allowed">
+                    Próximamente
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Generar QR{% endblock %}
+
+{% block content %}
+<section class="space-y-6">
+    <div class="space-y-2">
+        <h1 class="text-2xl font-semibold tracking-tight">Generar QR</h1>
+        <p class="text-sm text-texto-suave">
+            Ingresa un enlace para crear tu código QR en segundos.
+        </p>
+    </div>
+
+    <div class="rounded-xl border border-borde/60 bg-fondo-superficie p-6 shadow-sm">
+        <form action="{{ url_for('qr.crear') }}" method="POST" class="space-y-4">
+            <div class="space-y-2">
+                <label for="url" class="text-sm font-medium">Enlace</label>
+                <input id="url"
+                       type="text"
+                       name="url"
+                       placeholder="Pega tu enlace"
+                       required
+                       class="w-full rounded-lg border border-borde/70 bg-fondo px-4 py-2 text-sm text-texto placeholder:text-texto-suave focus:outline-none focus:ring-2 focus:ring-primario/40">
+            </div>
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-full bg-primario px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primario-suave">
+                Generar
+            </button>
+        </form>
+    </div>
+
+    {% if qr_generado %}
+    <div class="rounded-xl border border-borde/60 bg-fondo-superficie p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-semibold">Resultado</h2>
+        <div class="flex flex-col items-center space-y-4">
+            <img src="{{ qr_generado }}" alt="Código QR generado" class="h-52 w-52 rounded-lg border border-borde/60 bg-white p-2">
+            <a href="{{ qr_generado }}" 
+               download="codigo-qr.png"
+               class="inline-flex items-center justify-center rounded-full bg-primario-suave px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-600">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Descargar QR
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
